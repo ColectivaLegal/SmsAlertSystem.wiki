@@ -2,4 +2,4 @@ Welcome to the SmsAlertSystem wiki!
 
 * `Setting up the EC2 Instance`_
 
-.. _(Setting up the EC2 Instance): Set Up
+.. _Setting up the EC2 Instance: Set Up
