@@ -1,15 +1,6 @@
 Steps Performed
 ---------------
 
-Provisioning the EC2 instance
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-#. EC2 nano instance was selected
-#. Role with RDS and S3 Read-Only permissions created for the EC2 instance
-#. 8GB of SSD GP2
-#. Launch
-
-
 Installing RapidSMS
 ~~~~~~~~~~~~~~~~~~~
 
