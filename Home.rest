@@ -1,3 +1,4 @@
 Welcome to the SmsAlertSystem wiki!
 
-* [[How the project was created|Set-Up]]
+* [[How the project was created|How-the-project-was-created]]
+
