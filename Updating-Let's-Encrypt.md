@@ -26,7 +26,8 @@ http://rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com/.well-kn
 ```
 /opt/python/current/app/public/static/acme-challenge/T8ugPslMyp9D1YV6JqzLhV0ZwBRrG6Ryq5uouX5n88o
 ```
-2.2 Then press enter and it should succeed!
+2.2. Test the URL provided by `cert-auto` to perform a sanity check that it works.
+2.2. Then press enter and it should succeed!
 3. Cool. Now that staging is configured, let's use the production version. It's the same command as above sans `--staging`. Specifically:
 ```
 sudo ./certbot-auto \
