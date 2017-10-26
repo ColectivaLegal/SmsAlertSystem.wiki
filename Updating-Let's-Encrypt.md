@@ -52,8 +52,14 @@ The first incorporation of Let's Encrypt certificates was performed in [Issue-17
      again. To non-interactively renew *all* of your certificates, run
      "certbot-auto renew"
   ```
-  5. `scp` the `fullchain.pem` certs to your local machine. You will need to move it into another directory first because the directory it is in is protected. Remember to delete the copied file after scp'ing it over to your local host.
+  5. `scp` the `fullchain.pem` and `privkey.pem` certs to your local machine. You will need to move it into another directory first because the directory it is in is protected. Remember to delete the copied file after scp'ing it over to your local host.
   6. Open **AWS Certificate Manager** in the AWS Console.
+    1. Click the **Let's Encrypt Prod** certificate.
+    2. Click **Reimport certificate**
+    3. Copy the contents of `fullchain.pem` and paste it into the **Certificate body** box.
+    4. Copy the contents of the `privkey.epm` and paste it into the **Certificate private key** box.
+    5. Click **Review and import**
+    6. The review should show the new cert. Make sure that the domain makes sense. The **Expires in** should be about 89 days. If you are satisfied, click **Import**.
 
 [1]: https://certbot.eff.org/#pip-apache
 [2]: https://github.com/ColectivaLegal/SmsAlertSystem/issues/17
