@@ -22,10 +22,10 @@ The first incorporation of Let's Encrypt certificates was performed in [Issue-17
 
     http://rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com/.well-known/acme-challenge/T8ugPslMyp9D1YV6JqzLhV0ZwBRrG6Ryq5uouX5n88o
     ```
-    The `WSGI.conf` has been configured to alias the path to a public folder on the host. Specifically, create the file and put the information at the path:
-    ```
-    /opt/python/current/app/public/static/acme-challenge/T8ugPslMyp9D1YV6JqzLhV0ZwBRrG6Ryq5uouX5n88o
-    ```
+  The `WSGI.conf` has been configured to alias the path to a public folder on the host. Specifically, create the file and put the information at the path:
+  ```
+  /opt/python/current/app/public/static/acme-challenge/T8ugPslMyp9D1YV6JqzLhV0ZwBRrG6Ryq5uouX5n88o
+  ```
   2. Test the URL provided by `cert-auto` to perform a sanity check that it works.
   3. Then press enter and it should succeed!
 3. Cool. Now that staging is configured, let's use the production version. It's the same command as above sans `--staging`. Specifically:
@@ -56,8 +56,9 @@ The first incorporation of Let's Encrypt certificates was performed in [Issue-17
   6. Open **AWS Certificate Manager** in the AWS Console.
     1. Click the **Let's Encrypt Prod** certificate.
     2. Click **Reimport certificate**
-    3. Copy the contents of `fullchain.pem` and paste it into the **Certificate body** box.
+    3. Copy the first certificate in `fullchain.pem` and paste it into the **Certificate body** box.
     4. Copy the contents of the `privkey.epm` and paste it into the **Certificate private key** box.
+    4. Copy the entire contents in `fullchain.pem` and paste it into the **Certificate chain** box.
     5. Click **Review and import**
     6. The review should show the new cert. Make sure that the domain makes sense. The **Expires in** should be about 89 days. If you are satisfied, click **Import**.
 
