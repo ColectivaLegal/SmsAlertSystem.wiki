@@ -12,8 +12,7 @@ sudo ./certbot-auto \
    -d rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com \
    certonly 
 ```
-
-2.1. You will be asked to put text in a specific file that is accessible by any HTTP Client. For example, it will look like this:
+    1. You will be asked to put text in a specific file that is accessible by any HTTP Client. For example, it will look like this:
 ```
 Create a file containing just this data:
 
@@ -27,8 +26,8 @@ http://rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com/.well-kn
 ```
 /opt/python/current/app/public/static/acme-challenge/T8ugPslMyp9D1YV6JqzLhV0ZwBRrG6Ryq5uouX5n88o
 ```
-2.2. Test the URL provided by `cert-auto` to perform a sanity check that it works.
-2.3. Then press enter and it should succeed!
+    2. Test the URL provided by `cert-auto` to perform a sanity check that it works.
+    3. Then press enter and it should succeed!
 3. Cool. Now that staging is configured, let's use the production version. It's the same command as above sans `--staging`. Specifically:
 ```
 sudo ./certbot-auto \
@@ -37,6 +36,24 @@ sudo ./certbot-auto \
    -d rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com \
    certonly 
 ```
+4. The next step is to import the certs into AWS Cert Manager. The output will indicate where the certs were installed:
+```
+Press Enter to Continue
+Waiting for verification...
+Cleaning up challenges
+
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at:
+   /etc/letsencrypt/live/rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com/fullchain.pem
+   Your key file has been saved at:
+   /etc/letsencrypt/live/rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com/privkey.pem
+   Your cert will expire on 2018-01-24. To obtain a new or tweaked
+   version of this certificate in the future, simply run certbot-auto
+   again. To non-interactively renew *all* of your certificates, run
+   "certbot-auto renew"
+```
+    1. `scp` the `fullchain.pem` certs to your local machine. You will need to move it into another directory first because the directory it is in is protected. Remember to delete the copied file after scp'ing it over to your local host.
+    2. Open **AWS Certificate Manager** in the AWS Console.
 
 [1]: https://certbot.eff.org/#pip-apache
 [2]: https://github.com/ColectivaLegal/SmsAlertSystem/issues/17
