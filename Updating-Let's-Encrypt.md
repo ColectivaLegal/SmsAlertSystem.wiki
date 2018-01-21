@@ -69,12 +69,13 @@ IMPORTANT NOTES:
 9. Open **AWS Certificate Manager** in the AWS Console.
     1. Click the **Let's Encrypt Prod** certificate.
     2. Click **Reimport certificate**
-    3. Copy the first certificate in `fullchain.pem` and paste it into the **Certificate body** box.
-    4. Copy the contents of the `privkey.epm` and paste it into the **Certificate private key** box.
-    4. Copy the entire contents in `fullchain.pem` and paste it into the **Certificate chain** box.
+    3. Copy the **first** certificate in `fullchain.pem` and paste it into the **Certificate body** box.
+    4. Copy the **entire** contents in `fullchain.pem` and paste it into the **Certificate chain** box.
+    5. Copy the contents of the `privkey.epm` and paste it into the **Certificate private key** box.
     5. Click **Review and import**
     6. The review should show the new cert. Make sure that the domain makes sense. The **Expires in** should be about 89 days. If you are satisfied, click **Import**.
 
 [1]: https://certbot.eff.org/#pip-apache
 [2]: https://github.com/ColectivaLegal/SmsAlertSystem/issues/17
+
 
