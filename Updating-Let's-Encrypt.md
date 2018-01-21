@@ -2,6 +2,8 @@ Updating Let's Encrypt is not trivial and their `cert-auto` is not as `auto` as 
 
 The first incorporation of Let's Encrypt certificates was performed in [Issue-17][2], which the follow steps are based on. Another thing to note is that the `cert-auto renew` command didn't work for me. I can't express how surprised I was.
 
+> Note that if the server already has a valid production let's encrypt certificate, you should not try testing with a staging as this could break the cert. Read through the instructions, but skip to step 6.
+
 0. `ssh` into the server - all the work is done there.
 1. Download the `cert-auto` script to the host from [certbot installation page][1]. Put it in the home directory. It might even be there for you, already.
 2. Let's start with the staging environment of Let's Encrypt to make sure we don't mess up prod. There is also a max failure rate for prod Let's Encrypt, so this is an all-around good approach. To download the certs (remember to specify your email - the WAISN list email gets bounced):
