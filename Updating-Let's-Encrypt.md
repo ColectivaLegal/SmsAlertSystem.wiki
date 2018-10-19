@@ -10,7 +10,7 @@ The first incorporation of Let's Encrypt certificates was performed in [Issue-17
 
 ```
 sudo ./certbot-auto \
-   --manual a\
+   --manual \
    --staging \
    -m YOUR_EMAIL_HERE \
    -d rapidsms-alert-sys-env.h8iff8nwke.us-west-2.elasticbeanstalk.com \
