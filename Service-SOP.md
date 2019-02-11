@@ -1,6 +1,6 @@
 ## Deploying new Version
 
-> TODO
+See the `README` as part of the project.
 
 ## Users unable to sign up
 
